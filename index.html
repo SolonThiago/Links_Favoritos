@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meus Links Favoritos</title>
+    <style>
+      /* ========== VARIÁVEIS DE CORES ========== */
+      :root {
+        /* Modo Claro - Tons de Cinza */
+        --bg-light: #f5f5f5;
+        --bg-secondary-light: #e8e8e8;
+        --text-light: #2c3e50;
+        --text-secondary-light: #5a6c7d;
+        --card-bg-light: rgba(255, 255, 255, 0.7);
+        --card-border-light: rgba(200, 200, 200, 0.3);
+        --shadow-light: rgba(0, 0, 0, 0.1);
+        --neon-light: rgba(100, 100, 100, 0.3);
+
+        /* Modo Escuro - Tons de Azul Escuro */
+        --bg-dark: #0a1628;
+        --bg-secondary-dark: #152238;
+        --text-dark: #e0e6ed;
+        --text-secondary-dark: #a8b5c7;
+        --card-bg-dark: rgba(21, 34, 56, 0.6);
+        --card-border-dark: rgba(100, 150, 255, 0.3);
+        --shadow-dark: rgba(0, 0, 0, 0.3);
+        --neon-dark: rgba(100, 150, 255, 0.5);
+      }
+
+      /* ========== RESET E CONFIGURAÇÕES GERAIS ========== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        transition: background-color 0.3s ease, color 0.3s ease;
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      /* Modo Claro (padrão) */
+      body.light-mode {
+        background: linear-gradient(
+          135deg,
+          var(--bg-light) 0%,
+          var(--bg-secondary-light) 100%
+        );
+        color: var(--text-light);
+      }
+
+      /* Modo Escuro */
+      body.dark-mode {
+        background: linear-gradient(
+          135deg,
+          var(--bg-dark) 0%,
+          var(--bg-secondary-dark) 100%
+        );
+        color: var(--text-dark);
+      }
+
+      /* ========== HEADER ========== */
+      header {
+        max-width: 1400px;
+        margin: 0 auto 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      /* ========== BOTÃO DE ALTERNÂNCIA DE TEMA ========== */
+      .theme-toggle {
+        position: relative;
+        width: 70px;
+        height: 35px;
+        background: var(--card-bg-light);
+        border-radius: 50px;
+        cursor: pointer;
+        border: 2px solid var(--card-border-light);
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+      }
+
+      body.dark-mode .theme-toggle {
+        background: var(--card-bg-dark);
+        border-color: var(--card-border-dark);
+      }
+
+      .theme-toggle::before {
+        content: "☀️";
+        position: absolute;
+        top: 50%;
+        left: 5px;
+        transform: translateY(-50%);
+        width: 25px;
+        height: 25px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      body.dark-mode .theme-toggle::before {
+        content: "🌙";
+        left: calc(100% - 30px);
+      }
+
+      /* ========== CONTAINER DE CARDS ========== */
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 30px;
+        padding: 20px;
+      }
+
+      /* ========== CARDS COM GLASSMORPHISM ========== */
+      .card {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        cursor: pointer;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+
+      /* Card Modo Claro */
+      body.light-mode .card {
+        background: var(--card-bg-light);
+        border: 1px solid var(--card-border-light);
+        box-shadow: 0 8px 32px var(--shadow-light);
+      }
+
+      /* Card Modo Escuro */
+      body.dark-mode .card {
+        background: var(--card-bg-dark);
+        border: 1px solid var(--card-border-dark);
+        box-shadow: 0 8px 32px var(--shadow-dark);
+      }
+
+      /* Efeito Hover */
+      .card:hover {
+        transform: translateY(-10px) scale(1.02);
+      }
+
+      body.light-mode .card:hover {
+        box-shadow: 0 15px 40px var(--neon-light), 0 0 20px var(--neon-light);
+      }
+
+      body.dark-mode .card:hover {
+        box-shadow: 0 15px 40px var(--neon-dark), 0 0 30px var(--neon-dark);
+        border-color: rgba(100, 150, 255, 0.6);
+      }
+
+      /* ========== IMAGEM DO CARD ========== */
+      .card-image {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+      }
+
+      .card:hover .card-image {
+        transform: scale(1.1);
+      }
+
+      /* ========== CONTEÚDO DO CARD ========== */
+      .card-content {
+        padding: 20px;
+      }
+
+      .card-title {
+        font-size: 1.3rem;
+        font-weight: 600;
+        margin-bottom: 10px;
+        transition: color 0.3s ease;
+      }
+
+      body.light-mode .card-title {
+        color: var(--text-light);
+      }
+
+      body.dark-mode .card-title {
+        color: var(--text-dark);
+      }
+
+      .card-description {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        transition: color 0.3s ease;
+      }
+
+      body.light-mode .card-description {
+        color: var(--text-secondary-light);
+      }
+
+      body.dark-mode .card-description {
+        color: var(--text-secondary-dark);
+      }
+
+      .card-link {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 10px 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        font-size: 0.9rem;
+      }
+
+      .card-link:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+      }
+
+      /* ========== RESPONSIVIDADE ========== */
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2rem;
+        }
+
+        .container {
+          grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+          gap: 20px;
+          padding: 10px;
+        }
+
+        header {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+
+      @media (max-width: 480px) {
+        h1 {
+          font-size: 1.5rem;
+        }
+
+        .container {
+          grid-template-columns: 1fr;
+        }
+
+        .card-image {
+          height: 180px;
+        }
+      }
+
+      /* ========== ANIMAÇÃO DE ENTRADA ========== */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .card {
+        animation: fadeInUp 0.6s ease backwards;
+      }
+
+      .card:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .card:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .card:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .card:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+      .card:nth-child(5) {
+        animation-delay: 0.5s;
+      }
+      .card:nth-child(6) {
+        animation-delay: 0.6s;
+      }
+    </style>
+  </head>
+  <body class="light-mode">
+    <!-- HEADER COM TÍTULO E BOTÃO DE TEMA -->
+    <header>
+      <h1>📚 SolonDev - Meus Links Favoritos</h1>
+      <div class="theme-toggle" id="themeToggle"></div>
+    </header>
+
+    <!-- CONTAINER DE CARDS -->
+    <div class="container" id="linksContainer"></div>
+
+    <script>
+      // ========== DADOS DOS LINKS ==========
+      // ADICIONE SEUS LINKS AQUI!
+      // Para adicionar uma nova imagem, use o caminho relativo ou URL completa
+      const links = [
+        {
+          title: "GitHub",
+          description:
+            "Plataforma de hospedagem de código-fonte e controle de versão usando Git.",
+          url: "https://github.com",
+          image:
+            "https://i.pinimg.com/originals/16/21/3f/16213fe0d23aa40c1208ba1594acef50.gif",
+        },
+        {
+          title: "OneBitCode",
+          description:
+            "Uma escola tech com 9 anos e +40k alunos. Ensinamos Programação, NoCode & IA de forma prática, do zero à implantação real.",
+          url: "https://onebitcode.com/",
+          image: "https://linktr.ee/og/image/OneBitCode.jpg",
+        },
+        {
+          title: "LinkedIn",
+          description: "A maior rede social usada para conectar profissionais.",
+          url: "https://br.linkedin.com/",
+          image:
+            "https://cdn.dribbble.com/userupload/21089446/file/original-33f53dcd2f48e068523d32df0e5cc92f.gif",
+        },
+        {
+          title: "Portal SIEPE",
+          description:
+            "Sistema de Informações da Educação de Pernambuco para gestão escolar.",
+          url: "https://www.siepe.educacao.pe.gov.br/",
+          image:
+            "https://play-lh.googleusercontent.com/dci4E5nqbDhaTiOXC-cDOtlsmaQQ2HhKw5oNGtloLSiL3036hPTxH2e8TbdNxBpFbg",
+        },
+        {
+          title: "YouTube",
+          description:
+            "Uma plataforma online gratuita onde utilizadores podem assistir, enviar, partilhar e comentar vídeos.",
+          url: "https://www.youtube.com/",
+          image:
+            "https://cdn.pixabay.com/animation/2023/03/24/18/16/18-16-28-807_512.gif",
+        },
+        {
+          title: "WhatsApp Web",
+          description:
+            "Aplicativo gratuito de mensagens que usa a internet para trocar textos, mídias, documentos, localização e realizar chamadas de voz e vídeo.",
+          url: "https://web.whatsapp.com/",
+          image:
+            "https://cliply.co/wp-content/uploads/2021/08/372108180_WHATSAPP_ICON_400.gif",
+        },
+        {
+          title: "Udemy",
+          description:
+            "Uma plataforma marketplace global de aprendizado online que conecta pessoas que desejam aprender.",
+          url: "https://www.udemy.com/pt/",
+          image:
+            "https://business.udemy.com/wp-content/uploads/2021/10/logo-udemy-purple-animation.gif",
+        },
+        {
+          title: "ChatGPT",
+          description:
+            "Inteligência artificial da OpenAI que atua como chat, gera textos e responde perguntas com base na tecnologia GPT.",
+          url: "https://chatgpt.com/",
+          image:
+            "https://cdn.theatlantic.com/thumbor/tEkKh5_1HK6S13Za_9LQ0wgHFu4=/0x0:960x540/960x540/media/img/mt/2023/11/chat_gpt_md_1/original.gif",
+        },
+        {
+          title: "Google Fonts",
+          description:
+            "Um serviço do Google que oferece um diretório de centenas de fontes gratuitas e de código aberto para uso na web e em aplicativos.",
+          url: "https://fonts.google.com/",
+          image:
+            "https://pbs.twimg.com/profile_images/1366808543773384704/8qFXRmFc_400x400.png",
+        },
+
+        {
+          title: "Discord",
+          description:
+            "O discord é uma aplicativo gratuito multiplataforma de comunicação por voz sobre IP, além de comunicação via texto e vídeo-chamada.",
+          url: "https://discord.com/",
+          image:
+            "https://cliply.co/wp-content/uploads/2021/08/372108630_DISCORD_LOGO_400.gif",
+        },
+        {
+          title: "Google Classroom",
+          description:
+            "Uma plataforma gratuita para educadores que integra ferramentas do Google para organizar e gerir aulas online.",
+          url: "https://classroom.google.com/",
+          image:
+            "https://portaltobias.wordpress.com/wp-content/uploads/2020/08/preview.gif",
+        },
+        {
+          title: "FlowCV",
+          description:
+            "O FlowCV é um criador de currículos online gratuito e fácil de usar que ajuda você a criar um currículo profissional, em minutos.",
+          url: "https://flowcv.com/",
+          image:
+            "https://cdn.techjockey.com/web/assets/images/techjockey/products/26238_26238_flowcvlogo.jpg",
+        },
+
+        {
+          title: "ThemeWagon",
+          description:
+            "é uma empresa que oferece uma ampla coleção de temas e templates HTML gratuitos e pagos, para ajudar a criar sites com design profissional e responsivo.",
+          url: "https://themewagon.com/",
+          image:
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ35DBziB2pjOjVpGvfrDrnsjllN8wKWOpYTw&s",
+        },
+        {
+          title: "BootstrapMade",
+          description:
+            "é um site que oferece templates HTML para sites construídos com o framework Bootstrap, adequados para diferentes tipos de projetos como portfólios, sites corporativos e de saúde.",
+          url: "https://bootstrapmade.com/",
+          image:
+            "https://cdn-1.webcatalog.io/catalog/bootstrapmade/bootstrapmade-icon-filled-256.png?v=1718787985568",
+        },
+
+        {
+          title: "AulasTech",
+          description:
+            "Material das Aulas do curso Técnico de Desenvolvimento de Sistemas.",
+          url: "https://aulastech.vercel.app/",
+          image:
+            "https://media1.giphy.com/media/v1.Y2lkPTZjMDliOTUyeGs4eWowamo4dXVtc2d3ZWRpbDN5MDY1ZWxkbTFub3B6eGtybXd0diZlcD12MV9naWZzX3NlYXJjaCZjdD1n/qgQUggAC3Pfv687qPC/source.gif",
+        },
+        {
+          title: "Eureca",
+          description:
+            "Os maiores programas de estágio, trainee e aprendiz do Brasil.",
+          url: "https://app.eureca.me/home",
+          image:
+            "https://raichu-uploads.s3.amazonaws.com/logo_eureca-recrutamento_C8f5Fp.png",
+        },
+        {
+          title: "Fundação Bradesco",
+          description:
+            "Um portal educacional que disponibiliza cursos livres, gratuitamente, na modalidade a distância.",
+          url: "https://www.ev.org.br/",
+          image:
+            "https://www.sisu.pro.br/wp-content/uploads/2024/02/fundacao-bradesco.jpg",
+        },
+        {
+          title: "Globo.com",
+          description:
+            "Um portal de internet e empresa de tecnologia do Brasil, pertencente ao Grupo Globo, que unifica diversas marcas e conteúdos do grupo em um único local.",
+          url: "https://www.globo.com/",
+          image:
+            "https://s3.glbimg.com/v1/AUTH_fd78dc4be9404a2e92b908ade306e9e6/prod/globocom_opengraph.png",
+        },
+        {
+          title: "Gmail",
+          description:
+            "E-mail seguro, inteligente e fácil de usar. Aproveite mais o Gmail. Agora há integração com o Google Chat, o Google Meet e outros serviços, tudo em um só lugar.",
+          url: "https://workspace.google.com/intl/pt-BR/gmail/",
+          image:
+            "https://cdn.dribbble.com/userupload/29428189/file/original-ddf67c328e5f24751d54062a4a391314.gif",
+        },
+      ];
+
+      // ========== FUNÇÃO PARA CRIAR CARDS ==========
+      function createCards() {
+        const container = document.getElementById("linksContainer");
+
+        // Limpa o container
+        container.innerHTML = "";
+
+        // Cria um card para cada link
+        links.forEach((link) => {
+          const card = document.createElement("div");
+          card.className = "card";
+
+          card.innerHTML = `
+                          <img src="${link.image}" alt="${link.title}" class="card-image">
+                          <div class="card-content">
+                              <h2 class="card-title">${link.title}</h2>
+                              <p class="card-description">${link.description}</p>
+                              <a href="${link.url}" target="_blank" class="card-link">
+                                  Visitar →
+                              </a>
+                          </div>
+                      `;
+
+          container.appendChild(card);
+        });
+      }
+
+      // ========== ALTERNÂNCIA DE TEMA ==========
+      const themeToggle = document.getElementById("themeToggle");
+      const body = document.body;
+
+      // Verifica se há preferência salva no navegador
+      const savedTheme = localStorage.getItem("theme") || "light-mode";
+      body.className = savedTheme;
+
+      // Evento de clique no botão de tema
+      themeToggle.addEventListener("click", () => {
+        if (body.classList.contains("light-mode")) {
+          body.classList.remove("light-mode");
+          body.classList.add("dark-mode");
+          localStorage.setItem("theme", "dark-mode");
+        } else {
+          body.classList.remove("dark-mode");
+          body.classList.add("light-mode");
+          localStorage.setItem("theme", "light-mode");
+        }
+      });
+
+      // ========== INICIALIZAÇÃO ==========
+      // Cria os cards quando a página carregar
+      window.addEventListener("DOMContentLoaded", createCards);
+    </script>
+  </body>
+</html>
